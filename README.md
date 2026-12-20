@@ -10,7 +10,7 @@ Created by Aayush Rangotha
 ORBIT X is an interactive educational astronomy and engineering project that combines planetary visualisation, orbital mechanics and mathematical modelling in a browser-based experience.
 
 Project Overview
-![ORBIT X Preview](screenshots/orbit-x-preview.png)
+![ORBIT X Preview](orbit-x-preview.png)
 
 ORBIT X allows users to explore the eight planets of our solar system, investigate orbital parameters and experiment with simplified models of planetary motion.
 
