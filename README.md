@@ -88,3 +88,16 @@ Independent student engineering exploration.
 ---
 
 Built to explore the intersection of physics, mathematics and computational engineering.
+
+## Engineering Concepts
+
+ORBIT X explores fundamental concepts in aerospace engineering:
+
+- Kepler's Laws of Planetary Motion
+- Newton's Law of Universal Gravitation
+- Orbital Period and Semi-Major Axis
+- Orbital Eccentricity
+- Perihelion and Aphelion
+- Vis-Viva Equation
+
+The project demonstrates how mathematical models can be translated into interactive software.
