@@ -8,6 +8,8 @@
 @keyframes spin{to{transform:rotate(360deg)}}.paused .planet-wrap{animation-play-state:paused}@media(max-width:780px){.layout{grid-template-columns:1fr}.space-card{min-height:370px}.system{width:min(88vw,440px)}.facts-grid{grid-template-columns:repeat(2,1fr)}.intro{margin-top:8px}.top{padding:17px 20px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 
 .lab{margin-top:18px;padding:22px;background:linear-gradient(145deg,#101b2eeb,#080f1eee);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 70px #0005}.lab-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.lab h2{font-size:clamp(22px,4vw,30px);margin:7px 0}.lab-intro{color:var(--muted);font-size:13px;line-height:1.6;max-width:720px}.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}.lab-controls,.lab-results{background:#ffffff07;border:1px solid #ffffff12;border-radius:15px;padding:16px}.lab-label{display:flex;justify-content:space-between;gap:10px;color:#b9c8dc;font-size:12px;margin:13px 0 5px}.lab-label strong{color:var(--cyan)}.lab input[type=range]{margin:8px 0 12px}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result{padding:13px;background:#0b1424;border:1px solid #ffffff10;border-radius:11px}.result small{display:block;color:var(--muted);font-size:10px;margin-bottom:6px}.result strong{font-size:clamp(16px,3vw,22px);color:#f1f6ff}.equation{margin-top:12px;padding:12px;border-radius:10px;background:#68dfff0b;color:#b9d7e8;font-family:ui-monospace,monospace;font-size:12px;line-height:1.7}.orbit-preview{height:180px;display:grid;place-items:center;overflow:hidden;position:relative;margin-top:12px;background:radial-gradient(ellipse,#101d32,#08101d);border-radius:12px}.ellipse{width:75%;height:90px;border:1px solid #49617e;border-radius:50%;position:relative;transform:scaleX(1);}.preview-sun{position:absolute;width:17px;height:17px;border-radius:50%;background:#ffc45d;box-shadow:0 0 22px #ffb347;left:12.5%;top:50%;transform:translate(-50%,-50%)}.preview-planet{position:absolute;width:10px;height:10px;border-radius:50%;background:#6bdfff;box-shadow:0 0 14px #6bdfff;left:calc(12.5% + 75%);top:50%;transform:translate(-50%,-50%)}.lab-note{color:#8295af;font-size:10px;line-height:1.5;margin-top:12px}.reset{border:1px solid #29415d;background:#101d31;color:#dcecff;border-radius:9px;padding:8px 12px;font-size:11px;cursor:pointer}@media(max-width:780px){.lab-grid{grid-template-columns:1fr}.lab{padding:17px}.orbit-preview{height:150px}}
+
+.challenge{margin-top:18px;padding:22px;background:linear-gradient(145deg,#101b2eeb,#080f1eee);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 70px #0005}.challenge h2{font-size:clamp(22px,4vw,30px);margin:7px 0}.challenge p{color:var(--muted);font-size:13px;line-height:1.6}.challenge-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}.challenge-box{padding:16px;border:1px solid #ffffff12;background:#ffffff07;border-radius:14px}.challenge-target{font-size:clamp(28px,6vw,42px);font-weight:800;color:var(--gold);letter-spacing:-.04em}.challenge button{border:1px solid #31506d;background:#13253a;color:#e8f5ff;border-radius:10px;padding:10px 14px;font:inherit;font-size:12px;cursor:pointer}.challenge button.primary{background:#12374a;border-color:#4ac8eb;color:#eaffff}.challenge-result{margin-top:12px;padding:13px;border-radius:11px;background:#68dfff0b;color:#c7d8ea;font-size:13px;line-height:1.6;min-height:48px}.challenge-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}@media(max-width:780px){.challenge{padding:17px}.challenge-grid{grid-template-columns:1fr}}
 </style></head>
 <body><header class="top"><div class="brand">ORBIT <span>X</span></div><div class="tag">AN INTERACTIVE SPACE ATLAS</div></header>
 <main><section class="intro"><div class="eyebrow">THE SOLAR SYSTEM · EXPLORE IN MOTION</div><h1>Our cosmic<br>neighbourhood.</h1><p>Select a planet. Explore its world. Understand our place in space.</p></section>
@@ -37,6 +39,19 @@
    <p class="lab-note" id="labExplanation">Earth-like reference orbit: nearly circular, with a period close to one year.</p>
   </div>
  </div>
+</section>
+
+
+<section class="challenge" id="missionChallenge">
+ <div class="eyebrow">ENGINEERING THINKING · KEPLER'S THIRD LAW</div>
+ <h2>Mission challenge: find the orbit.</h2>
+ <p>A science probe must orbit the Sun with a target period. Adjust the semi-major axis in the lab above, then check whether your design matches the mission. This simplified challenge uses Kepler's third law for a Sun-centred two-body orbit.</p>
+ <div class="challenge-grid">
+  <div class="challenge-box"><div class="lab-label"><span>Mission target</span><strong>ORBIT PERIOD</strong></div><div class="challenge-target" id="missionTarget">1.88 years</div><p id="missionBrief">Design an orbit with a period close to Mars's orbital period.</p><button id="newMission">New mission</button></div>
+  <div class="challenge-box"><div class="lab-label"><span>Your current design</span><strong>CALCULATED PERIOD</strong></div><div class="challenge-target" id="missionCurrent">1.00 years</div><p>Change the semi-major axis using the Orbit Mechanics Lab controls above.</p><div class="lab-note">Your orbit eccentricity changes the path shape, but for a given semi-major axis it does not change the ideal orbital period in this model.</div></div>
+ </div>
+ <div class="challenge-actions"><button class="primary" id="checkMission">Check my design</button><button id="resetMission">Reset design</button></div>
+ <div class="challenge-result" id="missionFeedback" aria-live="polite">Mission ready. Set the semi-major axis to approximately 1.52 AU, then check your design.</div>
 </section>
 
 <p class="hint">Educational visualisation. Orbital distances and sizes are compressed for visibility; motion is illustrative, not a real-time ephemeris.</p></main><footer>BUILT FOR CURIOSITY · <b>ORBIT X</b> · A STUDENT ENGINEERING EXPLORATION</footer>
@@ -78,4 +93,20 @@ function updateLab(){
 axisRange.addEventListener('input',updateLab);eccRange.addEventListener('input',updateLab);
 document.getElementById('resetLab').addEventListener('click',()=>{axisRange.value='1';eccRange.value='0.017';updateLab()});updateLab();
 
+
+// Mission challenge: compare the lab's semi-major axis with a target period.
+const missionTargets=[
+ {name:'Mars transfer study',period:1.88,axis:1.524,brief:'Design an orbit with a period close to Mars’s orbital period.'},
+ {name:'Jupiter survey probe',period:11.86,axis:5.203,brief:'Find the approximate solar orbit of a probe with Jupiter’s orbital period.'},
+ {name:'Venus observation',period:0.615,axis:0.723,brief:'Design an orbit with a period close to Venus’s orbital period.'},
+ {name:'Earth reference mission',period:1.00,axis:1.000,brief:'Recreate Earth’s approximate orbit around the Sun.'}
+];
+let missionIndex=0;
+function currentLabPeriod(){const a=Number(axisRange.value);return Math.sqrt(a*a*a);}
+function showMission(){const m=missionTargets[missionIndex];document.getElementById('missionTarget').textContent=m.period.toFixed(2)+' years';document.getElementById('missionBrief').textContent=m.brief;document.getElementById('missionCurrent').textContent=currentLabPeriod().toFixed(2)+' years';document.getElementById('missionFeedback').textContent='Mission ready. Adjust the semi-major axis to approximately '+m.axis.toFixed(3)+' AU, then check your design.';}
+axisRange.addEventListener('input',()=>{document.getElementById('missionCurrent').textContent=currentLabPeriod().toFixed(2)+' years';});
+document.getElementById('newMission').addEventListener('click',()=>{missionIndex=(missionIndex+1)%missionTargets.length;showMission();});
+document.getElementById('checkMission').addEventListener('click',()=>{const m=missionTargets[missionIndex],a=Number(axisRange.value),period=currentLabPeriod(),error=Math.abs(period-m.period)/m.period*100;document.getElementById('missionCurrent').textContent=period.toFixed(2)+' years';let msg=error<3?'Excellent design: your calculated period is within 3% of the target.':error<10?'Close result. Your design is within 10% of the target; refine the semi-major axis.':'Not matched yet. Compare your calculated period with the target and adjust the semi-major axis.';document.getElementById('missionFeedback').textContent=msg+' Your design: '+a.toFixed(2)+' AU, '+period.toFixed(2)+' years. Target: '+m.axis.toFixed(3)+' AU, '+m.period.toFixed(2)+' years. Difference: '+error.toFixed(1)+'%.';});
+document.getElementById('resetMission').addEventListener('click',()=>{axisRange.value='1';eccRange.value='0.017';updateLab();showMission();});
+showMission();
 </script></body></html>
